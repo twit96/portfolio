@@ -11,13 +11,13 @@ const { category } = Astro.props;
 ---
 
 <CardWrap
-  classes="surface1"
+  classes="surface0"
   styles="border-radius:var(--radius-sm);"
 >
 
   <TitleLink
     href={`/${category.id}/`}
-    headingLevel="h3"
+    headingLevel="h2"
   >
     {category.data.name}
   </TitleLink>

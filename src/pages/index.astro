@@ -28,6 +28,7 @@ const publishedPosts = await getPublishedPosts();
 
         <Hero title="Tyler Wittig">
           <p>A collection of various things that I create and learn.</p>
+          <CategoryDiscovery categories={categories} />
           <ContactLinks
             slot="links"
             links={["Codepen", "GitHub", "LinkedIn", "RSS"]}
@@ -41,15 +42,11 @@ const publishedPosts = await getPublishedPosts();
     {/* Stats */}
     <section>
       <div class="card content-section shadow-sm surface0 wrapper">
-
-        <CategoryDiscovery categories={categories} />
-        <DecorativeLine />
         {/* <FeaturedPosts /> */}
         {/* <DecorativeLine /> */}
         <RecentPosts posts={publishedPosts} baseUrl="posts" />
         <DecorativeLine />
         <TopTags tagCounts={getTagCounts(publishedPosts)} baseUrl="tags" />
-
       </div>
     </section>
 

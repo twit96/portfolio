@@ -8,24 +8,19 @@ interface Props {
 
 const { categories } = Astro.props;
 ---
-
-<div class="content-section">
-  <h2 class="heading--centered">Categories</h2>
-
-  <ul
-    class="btns layout layout--flex-fill"
-    style="--_layout--gap: 0.25rem;"
-  >
-    {
-      categories.map(category => (
-        <li>
-          <CategoryPreviewCard category={category} />
-        </li>
-      ))
-    }
-  </ul>
-</div>
+<ul
+  class="btns layout layout--flex-fill"
+  style="--_layout--gap: 0.25rem;"
+>
+  {
+    categories.map(category => (
+      <li>
+        <CategoryPreviewCard category={category} />
+      </li>
+    ))
+  }
+</ul>
 
 <style>
-  .content-section { margin-bottom: 0.5rem; }
+  ul { text-align: initial; }
 </style>
