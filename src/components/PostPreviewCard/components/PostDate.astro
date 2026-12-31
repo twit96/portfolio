@@ -1,12 +1,20 @@
 ---
+interface Props {
+  datePublished?: string;
+  dateUpdated?: string;
+}
+
 const { datePublished, dateUpdated } = Astro.props;
+const date = dateUpdated || datePublished;
 ---
 
 {
-  (datePublished || dateUpdated) &&
-  <em>
-    {/* Prefer Updated Date, Fallback to Published Date */}
-    { dateUpdated && <>Updated {dateUpdated}</> }
-    { !dateUpdated && datePublished }
-  </em>
+  date &&
+  <time datetime={date}>
+    {dateUpdated ? `Updated ${date}` : date}
+  </time>
 }
+
+<style>
+  time { font-style: italic; }
+</style>

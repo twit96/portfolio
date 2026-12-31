@@ -1,0 +1,95 @@
+---
+import NothingHereCard from '@components/PostPreviewCard/NothingHereCard.astro';
+
+interface Props {
+  tagCounts: Map<string, number>;
+  baseUrl: string;
+}
+
+const { tagCounts, baseUrl } = Astro.props;
+
+const tagsByFirstCharWithCounts: Record<string, Record<string, number>> =
+  Object.create(null);
+
+for (const [tag, count] of tagCounts) {
+  const firstChar = tag.charAt(0).toUpperCase();
+
+  tagsByFirstCharWithCounts[firstChar] ??= Object.create(null);
+  tagsByFirstCharWithCounts[firstChar][tag] = count;
+}
+---
+
+{/* If No Tags */}
+{
+  Object.keys(tagsByFirstCharWithCounts).length===0 &&
+  <NothingHereCard />
+}
+
+{/* Else Display Tags */}
+{
+  Object.keys(tagsByFirstCharWithCounts).length > 0 &&
+  <ul class="layout layout--grid">
+    {
+      Object.keys(tagsByFirstCharWithCounts).sort().map(letter =>
+        <li class="letter-box card surface1">
+
+          <h3 class="letter surface3">
+            <span>{letter}</span>
+          </h3>
+
+          <ul class="btns">
+            {
+              Object.keys(tagsByFirstCharWithCounts[letter]).sort().map((tag) =>
+                <li>
+                  <a
+                    class="btn custom-scrollbar surface4 underline-on-hover" 
+                    href={`/${baseUrl}/${tag}/`}
+                    title={`View all posts tagged with #${tag}`}
+                  >
+                    #{tag} <span>({tagsByFirstCharWithCounts[letter][tag]})</span>
+                  </a>
+                </li>
+              )
+            }
+          </ul>
+          
+        </li>
+      )
+    }
+  </ul>
+}
+
+
+<style>
+  .letter-box {
+    align-items: flex-start;
+    display: flex;
+    gap: 1rem;
+  }
+
+  .letter {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    position: relative;
+    width: 3rem;
+  }
+  .letter span {
+    left: 50%;
+    position: absolute;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .btns {
+    flex-direction: column;
+    width: 100%;
+  }
+  .btns li { max-width: 100%; }
+  .btn {
+    --_scrollbar--size: 0.35rem;
+    --_scrollbar--track-margin: var(--radius-lg);
+    display: block;
+    overflow: auto;
+    white-space: nowrap;
+  }
+</style>

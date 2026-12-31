@@ -5,8 +5,9 @@ html {
   --fixed-to-side: calc((100svw - var(--page-width)) / 2);
   --hover-filter: brightness(0.85);
   --dark-mode-filter: brightness(0.7);
-  --radius-sm: 0.25rem;
-  --radius-lg: 1.25rem;
+  --radius-sm:  0.25rem;
+  --radius-med: 0.75rem;
+  --radius-lg:  1.5rem;
 }
 
 
@@ -24,6 +25,12 @@ html { box-sizing: border-box; }
   padding: 0;
 }
 
+/* focus behavior */
+:focus-visible {
+  --_outline-thickness: 0.125rem;
+  outline: var(--_outline-thickness) solid currentColor;
+  outline-offset: calc(-1 * var(--_outline-thickness));
+}
 
 
 /* ---------- Defaults ---------- */
@@ -72,6 +79,8 @@ h4 { --_font-size: 1.25rem; }
 h5 { --_font-size: 1rem; }
 h6 { --_font-size: 0.9rem; }
 
+.heading--centered { text-align: center; }
+
 /* used in some instances to balance heading text size */
 .heading--reduced { font-size: calc(var(--_font-size) * 0.75); }
 
@@ -91,7 +100,11 @@ hr {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 4.75rem;  /* account for header height */
+}
+/* account for the sticky header when navigating within content */
+main [id],
+main :focus-visible {
+  scroll-margin-top: 4.75rem;
 }
 
 img, video {
@@ -129,6 +142,23 @@ main { flex: 1; }
 .btn {
   border-radius: var(--radius-sm);
   padding: 0.5em 1em;
+}
+
+.btn--icon {
+  --_size: 2.5rem;
+  --_icon-size: 1.5rem;
+  display: grid;
+  flex-shrink: 0;
+  height: var(--_size);
+  line-height: 0;
+  padding: 0;
+  place-items: center;
+  width: var(--_size);
+}
+.btn--icon svg {
+  height: var(--_icon-size);
+  width: var(--_icon-size);
+  fill: currentColor;
 }
 
 
@@ -179,6 +209,20 @@ main { flex: 1; }
 }
 @media (hover: hover) {
   .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--_scrollbar--thumb-hover-color); }
+}
+
+
+.nav-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+.nav-links > li { flex: 1; }
+.nav-links > li > a {
+  border-radius: var(--radius-lg);
+  color: var(--text1);
+  display: block;
+  text-align: center;
 }
 
 

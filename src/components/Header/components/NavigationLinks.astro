@@ -1,55 +1,35 @@
 ---
-import { POSTS_ARCHIVE } from '@consts';
+import type { CollectionEntry } from 'astro:content';
+import { getActiveSectionPath } from '@utils/navigation';
+import NavigationLinkList from '@components/NavigationLinkList.astro';
 
-let links = [
-  { 'text': "Home",              'href': "/",                       },
-  { 'text': POSTS_ARCHIVE.title, 'href': `/${POSTS_ARCHIVE.slug}/`, },
-  { 'text': "Tags",              'href': "/tags/",                  },
-];
+interface Props {
+  category?: CollectionEntry<'categories'>;
+}
 
+const { category } = Astro.props;
 
-// Add Current Page Accessibility Attribute
-const urlPieces = Astro.url.pathname.split("/").filter(Boolean);
+const basePath = category ? `/${category.id}` : '';
+const pathname = Astro.url.pathname;
 
-links.forEach((link) => {
-  let isActive = false;
+const activeSectionPath = getActiveSectionPath(
+  pathname,
+  category?.id,
+  Boolean(Astro.params.slug),
+);
 
-  if (link.href===Astro.url.pathname) {
-    isActive = true;
-  } else {
-    const hrefPieces = link.href.split("/").filter(Boolean);
-    isActive = hrefPieces.filter(value => urlPieces.includes(value)).length > 0;
-  }
+const activeHref = activeSectionPath !== undefined
+  ? `${basePath}/${activeSectionPath}`
+  : undefined;
 
-  link['aria-current'] = isActive ? "page" : "false";
-});
+const links = [
+  { text: 'Home', href: `${basePath}/` },
+  { text: 'Posts', href: `${basePath}/posts/` },
+  { text: 'Tags', href: `${basePath}/tags/` },
+].map(link => ({
+  ...link,
+  isActive: link.href === activeHref,
+}));
 ---
 
-
-<ul class="btns">
-  {links.map(({text, ...attrs}) =>
-    <li>
-      <a {...attrs} class="btn surface2 underline-on-hover">
-        {text}
-      </a>
-    </li>
-  )}
-</ul>
-
-
-<style>
-  .btns {
-    flex-direction: column;
-    width: 100%;
-  }
-  a {
-    display: block;
-    text-align: center;
-    color: var(--text1);
-  }
-  a[aria-current="page"] { text-decoration: underline; }
-
-  @media (min-width: 80ch) {
-    .btns { flex-direction: row; }
-  }
-</style>
+<NavigationLinkList links={links} />

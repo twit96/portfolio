@@ -1,11 +1,12 @@
 ---
-import CardWrap from './components/CardWrap.astro';
-import TitleLink from './components/TitleLink.astro';
+import CardWrap from '@components/Card/CardWrap.astro';
+import PostClassification from './components/PostClassification.astro';
+import TitleLink from '@components/Card/TitleLink.astro';
 import CardFooter from './components/CardFooter.astro';
 import PostBlurb from './components/PostBlurb.astro';
 import PostDate from './components/PostDate.astro';
 
-const { post, headingLevel='h3' } = Astro.props;
+const { categoryId, post, headingLevel = 'h3' } = Astro.props;
 ---
 
 <CardWrap
@@ -13,12 +14,22 @@ const { post, headingLevel='h3' } = Astro.props;
   styles="border-radius:var(--radius-sm);"
 >
   
-  <TitleLink
-    href={`/${post.id}/`}
-    headingLevel={headingLevel}
+  <div
+    class="content-section"
+    style="--_content--gap:0.25rem;"
   >
-    {post.data.title}
-  </TitleLink>
+    <PostClassification
+      post={post}
+      categoryId={categoryId}
+    />
+
+    <TitleLink
+      href={`/${post.id}/`}
+      headingLevel={headingLevel}
+    >
+      {post.data.title}
+    </TitleLink>
+  </div>
 
   <CardFooter>
     <PostBlurb blurb={post.data.blurb} />

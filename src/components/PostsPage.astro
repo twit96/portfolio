@@ -1,0 +1,48 @@
+---
+import type { Page } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import type { PostTypeFilter } from '@utils/posts';
+import CollectionLayout from '@layouts/CollectionLayout.astro';
+import PostListing from '@components/PostListing.astro';
+import PostTypeNavigation from '@components/PostTypeNavigation.astro';
+import { SITE_AUTHOR } from '@consts';
+
+interface Props {
+  page: Page<CollectionEntry<'posts'>>;
+  category?: CollectionEntry<'categories'>;
+  filter?: PostTypeFilter;
+  filters: PostTypeFilter[];
+}
+
+const { page, category, filter, filters } = Astro.props;
+
+const title = `${category ? `${category.data.name} ` : ''}${filter?.label ?? 'Posts'}`;
+const heading = category ? `${category.data.name} Posts` : 'Posts';
+
+const baseUrl = category ? `${category.id}/posts` : 'posts';
+const listingUrl = filter ? `${baseUrl}/${filter.slug}` : baseUrl;
+---
+
+<CollectionLayout
+  title={title}
+  heading={heading}
+  description={`${SITE_AUTHOR}'s ${title.toLowerCase()}`}
+  collection={page}
+>
+  {
+    filters.length > 0 &&
+    <PostTypeNavigation
+      slot="info"
+      filter={filter}
+      filters={filters}
+      baseUrl={baseUrl}
+    />
+  }
+
+  <PostListing
+    slot="content"
+    page={page}
+    baseUrl={listingUrl}
+    categoryId={category?.id}
+  />
+</CollectionLayout>

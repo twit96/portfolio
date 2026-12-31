@@ -1,0 +1,139 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getPublishedPosts } from '@utils/posts';
+import { getActiveSectionPath, getScopeHref } from '@utils/navigation';
+
+interface Props {
+  categories: CollectionEntry<'categories'>[];
+  category?: CollectionEntry<'categories'>;
+}
+
+const { categories, category } = Astro.props;
+
+const sectionPath = getActiveSectionPath(
+  Astro.url.pathname,
+  category?.id,
+  Boolean(Astro.params.slug),
+) ?? '';
+
+const tag = sectionPath === 'tags/'
+  ? Astro.params.tag
+  : undefined;
+
+const postTypeSlug = sectionPath === 'posts/'
+  ? Astro.params.type
+  : undefined;
+
+const posts = tag || postTypeSlug
+  ? await getPublishedPosts()
+  : [];
+
+const navigation = {
+  sectionPath,
+  tag,
+  postTypeSlug,
+  posts,
+};
+
+const scopes = [
+  {
+    name: 'Entire Site',
+    href: getScopeHref(navigation),
+    isCurrent: !category,
+  },
+  ...categories.map(entry => ({
+    name: entry.data.name,
+    href: getScopeHref({
+      ...navigation,
+      categoryId: entry.id,
+    }),
+    isCurrent: entry.id === category?.id,
+  })),
+];
+
+const currentScopeName = category?.data.name ?? 'Entire Site';
+---
+
+<details class="scope-selector">
+
+  <summary
+    class="btn surface2"
+    aria-label={`Choose website scope, current scope: ${currentScopeName}`}
+  >
+    <span>{currentScopeName}</span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+
+  <ul class="scope-options btns card surface1 shadow-sm">
+    {
+      scopes.map(({ name, href, isCurrent }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={isCurrent ? "true" : undefined}
+            class={`btn underline-on-hover ${isCurrent ? 'surface2' : 'surface1'}`}
+          >
+            {name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+</details>
+
+<style>
+  .scope-selector { position: relative; }
+
+  summary {
+    align-items: center;
+    border-radius: var(--radius-med);
+    cursor: pointer;
+    display: flex;
+    gap: 0.75rem;
+    justify-content: space-between;
+    list-style: none;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+
+  .chevron {
+    --_size: 0.5rem;
+    --_rotation: 45deg;
+    --_translation_correction: calc( var(--_size) / -4 );  /* visually center the chevron within its bounding box */
+    border-bottom: calc( var(--_size) / 4 ) solid currentColor;
+    border-right:  calc( var(--_size) / 4 ) solid currentColor;
+    height: var(--_size);
+    flex-shrink: 0;
+    transform:
+      rotate(var(--_rotation))
+      /* re-center vertically after rotation */
+      translate(
+        var(--_translation_correction),
+        var(--_translation_correction)
+      )
+    ;
+    width: var(--_size);
+  }
+
+  details[open] .chevron { --_rotation: 225deg; }
+
+  .scope-options {
+    --_padding: 0.5rem;
+    flex-direction: column;
+    inset-block-start: calc(100% + 0.25rem);
+    inset-inline-start: 0;
+    list-style: none;
+    margin: 0;
+    min-width: calc( 100% - (var(--_padding) * 2) );
+    padding: var(--_padding);
+    position: absolute;
+    width: max-content;
+    z-index: 1;
+  }
+
+  .scope-options a {
+    display: block;
+    border-radius: var(--radius-lg);
+  }
+</style>

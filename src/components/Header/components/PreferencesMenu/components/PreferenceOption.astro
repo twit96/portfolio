@@ -36,6 +36,12 @@ const { name, value, title } = Astro.props;
     position: relative;
   }
 
+  label:has(> input:focus-visible) {
+    --_outline-thickness: 0.125rem;
+    outline: var(--_outline-thickness) solid currentColor;
+    outline-offset: calc(-1 * var(--_outline-thickness));
+  }
+
 
   /* Option Input (hidden) */
   input {

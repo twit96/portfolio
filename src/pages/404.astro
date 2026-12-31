@@ -1,6 +1,9 @@
 ---
+import { getPublishedPosts } from '@utils/posts';
 import BaseLayout from "@layouts/BaseLayout.astro";
 import RecentPosts from '@components/RecentPosts.astro';
+
+const publishedPosts = await getPublishedPosts();
 ---
 <BaseLayout>
 
@@ -14,8 +17,8 @@ import RecentPosts from '@components/RecentPosts.astro';
         <h2 class="heading--diminished">This URL does not exist or was changed.</h2>
       </div>
       <p>
-        Return to the
-        <a href="/">homepage</a> or 
+        Return to
+        the <a href="/">homepage</a> or 
         check out my recent posts below.
       </p>
       
@@ -25,10 +28,12 @@ import RecentPosts from '@components/RecentPosts.astro';
   <section>
     <div class="card shadow-sm surface0 wrapper">
 
-      <RecentPosts />
+      <RecentPosts
+        posts={publishedPosts}
+        baseUrl="posts"
+      />
 
     </div>
   </section>
 
 </BaseLayout>
-

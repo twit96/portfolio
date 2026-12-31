@@ -1,7 +1,22 @@
-# 2023-12: Migrated "Projects" page to "Archive"
-/projects/  /archive/  301
+# 2023-12: Migrated "Projects" page to "Archive" (now "Posts")
+/projects/  /posts/  301
 
 # 2026-11: Combined "Websites" and one "Blog" post into "Web"
 /websites/  /web/  301
+/websites/1/  /web/posts/  301
+/websites/2/  /web/posts/2/  301
 /websites/*  /web/:splat  301
 /blog/2023/04/28/scalable-animated-menu-btn/  /web/scalable-animated-menu-btn/  301
+
+# 2026-12: Migrated "Archive" to "Posts"
+/archive/  /posts/  301
+/archive/1/  /posts/  301
+/archive/*  /posts/:splat  301
+
+# 2026-12: Migrated category post listings
+/web/1/  /web/posts/  301
+/web/2/  /web/posts/2/  301
+/games/1/  /games/posts/  301
+
+# 2026-12: Eliminated duplicate first-page tag listings
+/tags/:tag/1/  /tags/:tag/  301

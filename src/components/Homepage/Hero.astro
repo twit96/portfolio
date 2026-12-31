@@ -1,0 +1,96 @@
+---
+import type { SvgComponent } from 'astro/types';
+
+interface Props {
+  title: string;
+  illustration?: SvgComponent;
+}
+
+const { title, illustration: Illustration } = Astro.props;
+---
+
+<div class:list={['hero', { 'hero--illustrated': !!Illustration }]}>
+
+  {
+    Illustration &&
+    <div id="hero-img-wrap">
+      <Illustration />
+    </div>
+  }
+
+  <div
+    class="content-section"
+    id="hero-content-wrap"
+  >
+    <h1 class="cursive">{title}</h1>
+
+    <slot />
+
+    {
+      Astro.slots.has('links') &&
+      <nav aria-label="Social Links">
+        <slot name="links" />
+      </nav>
+    }
+  </div>
+
+</div>
+
+
+<style>
+  .hero {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+  }
+  #hero-img-wrap { flex-basis: 40%; }
+  #hero-content-wrap { flex-basis: 60%; }
+
+
+  #hero-img-wrap {
+    --_rotation: -2deg;
+    padding: 1rem;
+    position: relative;
+    transform: rotate( var(--_rotation) );
+  }
+  #hero-img-wrap :global(svg) {
+    --_fill: var(--text2);
+    display: block;
+    margin: auto;
+    max-width: 40ch;
+    width: 100%;
+  }
+
+
+  #hero-content-wrap.content-section { --_content--gap: 1.5em; }
+  h1 {
+    color: var(--text2);
+    font-size: min(4.5rem, 14vmin);
+    line-height: 1.75em;
+  }
+  #hero-content-wrap :global(p) {
+    font-size: 1.25rem;
+    line-height: 1.5em;
+    max-width: 40ch;
+    text-wrap: balance;
+  }
+  nav { margin: auto; }
+
+
+  @media (min-width: 95ch) {
+    .hero--illustrated {
+      flex-direction: row-reverse;
+      gap: 1rem;
+      justify-content: space-between;
+      min-height: min(55vh, 65ch);
+      text-align: left;
+    }
+    
+    #hero-img-wrap { --_rotation: 2deg; }
+
+    #hero-content-wrap.content-section { --_content--gap: 2rem; }
+    #hero-content-wrap :global(p) { font-size: 1.5rem; }
+    .hero--illustrated nav { margin-left: 0; }
+  }
+</style>

@@ -1,0 +1,56 @@
+---
+import type { GetStaticPathsOptions, Page } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import {
+  getPublishedPosts,
+  getPostTypeFilters,
+  type PostTypeFilter,
+} from '@utils/posts';
+import { getPostCategoryId } from '@utils/categories';
+import { POSTS_PER_PAGE } from '@consts';
+import PostsPage from '@components/PostsPage.astro';
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const categories = await getCollection('categories');
+  const publishedPosts = await getPublishedPosts();
+
+  return categories.flatMap(category => {
+    const categorizedPosts = publishedPosts.filter(post =>
+      getPostCategoryId(post.id) === category.id
+    );
+
+    const filters = getPostTypeFilters(categorizedPosts);
+
+    return filters.flatMap(filter => {
+      const filteredPosts = categorizedPosts.filter(post =>
+        post.data.type === filter.type
+      );
+
+      return paginate(filteredPosts, {
+        params: {
+          category: category.id,
+          type: filter.slug,
+        },
+        props: { category, filter, filters },
+        pageSize: POSTS_PER_PAGE,
+      });
+    });
+  });
+}
+
+interface Props {
+  category: CollectionEntry<'categories'>;
+  page: Page<CollectionEntry<'posts'>>;
+  filter: PostTypeFilter;
+  filters: PostTypeFilter[];
+}
+
+const { category, page, filter, filters } = Astro.props;
+---
+
+<PostsPage
+  page={page}
+  category={category}
+  filter={filter}
+  filters={filters}
+/>

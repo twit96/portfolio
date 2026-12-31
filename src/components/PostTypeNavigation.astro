@@ -1,0 +1,33 @@
+---
+import type { PostTypeFilter } from '@utils/posts';
+import NavigationLinkList from '@components/NavigationLinkList.astro';
+
+interface Props {
+  filter?: PostTypeFilter;
+  filters: PostTypeFilter[];
+  baseUrl: string;
+}
+
+const { filter, filters, baseUrl } = Astro.props;
+
+const links = [
+  {
+    text: 'All',
+    href: `/${baseUrl}/`,
+    isActive: !filter,
+  },
+  ...filters.map(entry => ({
+    text: entry.label,
+    href: `/${baseUrl}/${entry.slug}/`,
+    isActive: entry.type === filter?.type,
+  })),
+];
+---
+
+<nav aria-label="Filter posts by type">
+  <NavigationLinkList links={links} />
+</nav>
+
+<style>
+  nav { width: fit-content; }
+</style>
