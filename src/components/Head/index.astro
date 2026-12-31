@@ -32,25 +32,27 @@ const {
 const page_title = title ? `${title} | ${author ? author : SITE_AUTHOR}` : SITE_TITLE;
 ---
 
-<MetadataTags
-  noIndex={noIndex}
-  canonicalURL={canonicalURL}
-  page_title={page_title}
-  description={description}
-  author={author}
-/>
+<head>
+  <MetadataTags
+    noIndex={noIndex}
+    canonicalURL={canonicalURL}
+    page_title={page_title}
+    description={description}
+    author={author}
+  />
 
-<OpenGraphTags
-  page_title={page_title}
-  description={description}
-  ogImage={ogImage}
-/>
-<TwitterTags
-  page_title={page_title}
-  description={description}
-  ogImage={ogImage}
-/>
+  <OpenGraphTags
+    page_title={page_title}
+    description={description}
+    ogImage={ogImage}
+  />
+  <TwitterTags
+    page_title={page_title}
+    description={description}
+    ogImage={ogImage}
+  />
 
-<RushUserPreferences />
+  <RushUserPreferences />
 
-{ server_is_production===true && <GoogleAnalytics /> }
+  { server_is_production===true && <GoogleAnalytics /> }
+</head>
