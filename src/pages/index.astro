@@ -4,8 +4,9 @@ import { getPublishedPosts } from '@utils/posts';
 import { getTagCounts } from '@utils/tags';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import Hero from '@components/Homepage/Hero.astro';
+import GlobalIllustration from '@components/Homepage/GlobalIllustration.svg';
 import ContactLinks from '@components/ContactLinks.astro';
-import CategoryDiscovery from '@components/Homepage/CategoryDiscovery.astro';
+// import CategoryDiscovery from '@components/Homepage/CategoryDiscovery.astro';
 import DecorativeLine from '@components/DecorativeLine/index.astro';
 // import FeaturedPosts from '@components/Homepage/FeaturedPosts.astro';
 import RecentPosts from '@components/RecentPosts.astro';
@@ -26,9 +27,12 @@ const publishedPosts = await getPublishedPosts();
     <section>
       <div class="wrapper">
 
-        <Hero title="Tyler Wittig">
-          <p>A collection of various things that I create and learn.</p>
-          <CategoryDiscovery categories={categories} />
+        <Hero
+          title="Tyler Wittig"
+          illustration={GlobalIllustration}
+        >
+          <p>I build efficient, clean, and maintainable solutions for the web and for higher education systems.</p>
+
           <ContactLinks
             slot="links"
             links={["Codepen", "GitHub", "LinkedIn", "RSS"]}

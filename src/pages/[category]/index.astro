@@ -1,5 +1,4 @@
 ---
-import type { SvgComponent } from 'astro/types';
 import {
   getCollection,
   render,
@@ -37,14 +36,6 @@ interface Props {
 const { category, categorizedPosts } = Astro.props;
 const { Content } = await render(category);
 const tagCounts = getTagCounts(categorizedPosts);
-
-const illustrations = import.meta.glob<SvgComponent>(
-  '../../content/categories/*.svg',
-  { eager: true, import: 'default' }
-);
-
-const illustration: SvgComponent | undefined =
-  illustrations[`../../content/categories/${category.id}.svg`];
 ---
 
 <BaseLayout
@@ -56,10 +47,7 @@ const illustration: SvgComponent | undefined =
     {/* Hero Section */}
     <section>
       <div class="wrapper">
-        <Hero
-          title={category.data.name}
-          illustration={illustration}
-        >
+        <Hero title={category.data.name}>
           <Content />
         </Hero>
       </div>
