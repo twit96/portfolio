@@ -1,3 +1,9 @@
+# 2027-01: Moved gaming companion applications from Web to Games
+/web/gag-combos-info/       /games/gag-combos-info/  301
+/web/indie-quest/           /games/indie-quest/      301
+/websites/gag-combos-info/  /games/gag-combos-info/  301
+/websites/indie-quest/      /games/indie-quest/      301
+
 # 2023-12: Migrated "Projects" page to "Archive" (now "Posts")
 /projects/  /posts/  301
 
