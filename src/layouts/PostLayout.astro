@@ -1,11 +1,19 @@
 ---
+import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
 import ExternalLink from '@components/ExternalLink.astro';
-
 import TableOfContents from '@components/TableOfContents/index.astro';
 import PostTags from '@components/PostTags.astro';
 import ReplyToPageLink from '@components/ReplyToPageLink.astro';
 import RelatedPosts from '@components/RelatedPosts.astro';
+
+type PostData = CollectionEntry<'posts'>['data'];
+
+type Props = PostData & {
+  hasReplyButton?: boolean;
+  categoryId?: string;
+  ogImage?: PostData['heroImage'];
+};
 
 const {
   hasReplyButton = true,

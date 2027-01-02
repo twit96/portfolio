@@ -162,7 +162,7 @@ import TableOfContentsBackground from "./components/TableOfContentsBackground.as
     }
 
 
-    function parseInnerHtml(in_html) {
+    function parseInnerHtml(in_html: string) {
       let return_str = '';
 
       // remove html tag data if it exists
@@ -183,11 +183,18 @@ import TableOfContentsBackground from "./components/TableOfContentsBackground.as
     }
 
     
-    let unique_ids = {};
+    const unique_ids = new Map<string, number>();
+
     function addUniqueHeadingId(h: Element) {
-      let h_id = parseInnerHtml(h.innerHTML);
-      unique_ids[h_id] = (unique_ids[h_id] + 1 || 0);
-      (unique_ids[h_id]==0) ? (h.id=h_id) : (h.id=h_id+"_"+unique_ids[h_id]);
+      const h_id = parseInnerHtml(h.innerHTML);
+      const index = (unique_ids.get(h_id) ?? -1) + 1;
+
+      unique_ids.set(h_id, index);
+
+      h.id = index === 0
+        ? h_id
+        : `${h_id}_${index}`;
+
       return h;
     }
     

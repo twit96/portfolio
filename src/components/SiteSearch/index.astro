@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import SiteSearch from './SiteSearch';
 
-let publishedPosts = (await getCollection('posts')).filter(post => !post.data.hidden);
+let publishedPosts = await getCollection('posts');
 ---
 
 <SiteSearch client:load searchList={publishedPosts} />

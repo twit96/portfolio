@@ -4,7 +4,7 @@ import MinimalPreviewCard from './PostPreviewCard/MinimalPreviewCard.astro';
 import DecorativeLine from '@components/DecorativeLine/index.astro';
 
 const { categoryId, relatedPosts } = Astro.props;
-const posts = (await getEntries(relatedPosts)).filter(post => !post.data.hidden);
+const posts = await getEntries(relatedPosts);
 ---
 {
   posts &&

@@ -2,11 +2,8 @@
 import { getCollection } from 'astro:content';
 import CompactPreviewCard from '@components/PostPreviewCard/CompactPreviewCard.astro';
 
-// Remove Drafts, Archived, and Non-Featured Posts
-let featuredPosts = (await getCollection('posts')).filter(post => (
-  !post.data.hidden && 
-  post.data.featuredRank
-));
+// Remove Non-Featured Posts
+let featuredPosts = (await getCollection('posts')).filter(post => post.data.featuredRank);
 // Sort by Featured Rank Ascending
 featuredPosts.sort(function(a, b) {
   let a_rank = a.data.featuredRank || 0;

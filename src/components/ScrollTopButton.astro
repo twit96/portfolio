@@ -39,62 +39,35 @@
 
 <script>
   function configScrollTopBtn() {
+    const scrollTopBtn = document.getElementById('scroll-top');
+    if (!scrollTopBtn) return;
 
-    let scrollTopBtn = document.getElementById("scroll-top");
-    if (!scrollTopBtn) return false;
+    const siteLogo = document.getElementById('site-logo');
 
-    let siteLogo = document.getElementById("site-logo");
-    scrollTopBtn.onclick = function() {
-      if (siteLogo) siteLogo.focus();
+    scrollTopBtn.onclick = () => {
+      siteLogo?.focus();
+
       window.scroll({
         top: 0,
         left: 0,
-        behavior: 'smooth'
+        behavior: 'smooth',
       });
-    }
+    };
 
-    /**
-     * Throttle:
-     * Fire a function once every set number of milliseconds
-     * during a burst of calls.
-     * 
-     * (Fires at the end of each timeout period instead of the beginning
-     * to ensure bursts shorter than the timeout delay will trigger a fire).
-    */
-    const throttle = (func, delay) => {
-      let inProgress = false;
-      return (...args) => {
-        if (inProgress) {
-          return;
-        }
-        inProgress = true;
-        setTimeout(() => {
-          func(...args);
-          inProgress = false;
-        }, delay);
+    const updateVisibility = () => {
+      const triggerHeight = document.documentElement.clientHeight * 0.75;
+      const pastTrigger = window.scrollY > triggerHeight;
+      const isDisplayed = scrollTopBtn.dataset.state === 'displayed';
+
+      if (pastTrigger !== isDisplayed) {
+        scrollTopBtn.dataset.state = pastTrigger ? 'displayed' : '';
       }
     };
 
-    // Manage Scroll Top Btn State
-    window.addEventListener('scroll', throttle(() => {
-      if (scrollTopBtn) {
+    window.addEventListener('scroll', updateVisibility, { passive: true });
 
-        const scroll_top_trigger_height = document.documentElement.clientHeight * 0.75;
-        const scroll_pos = document.documentElement.scrollTop || document.body.scrollTop;
-
-        // get state
-        const past_trigger = scroll_pos > scroll_top_trigger_height;
-        const is_displayed = scrollTopBtn.dataset.state==="displayed";
-
-        // update state
-        if (past_trigger !== is_displayed) {
-          // past trigger and not displayed or before trigger and is displayed
-          scrollTopBtn.dataset.state = is_displayed ? "" : "displayed";
-        }
-
-      }
-    }, 100), false);
-
+    updateVisibility();
   }
+
   configScrollTopBtn();
 </script>

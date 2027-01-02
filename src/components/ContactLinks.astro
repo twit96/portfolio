@@ -78,9 +78,13 @@ const linkData = {
 };
 
 
-const {
-  links=Object.keys(linkData)  // default is all contact links
-} = Astro.props;
+type LinkName = keyof typeof linkData;
+
+interface Props {
+  links?: LinkName[];
+}
+
+const { links = Object.keys(linkData) as LinkName[] } = Astro.props;  // default is all contact links
 ---
 
 {

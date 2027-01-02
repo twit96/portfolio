@@ -29,7 +29,6 @@ const posts = defineCollection({
     description: z.string(),
     featuredRank: z.number().optional(),
     hasTableOfContents: z.boolean().default(false),
-    hidden: z.string().optional(),
     heroImage: z.string().optional(),
     links: z.array(
       z.object({

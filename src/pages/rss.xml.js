@@ -4,8 +4,7 @@ import { getCollection } from 'astro:content';
 import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
 
 export async function GET(context) {
-  const publishedPosts = (await getCollection('posts'))
-    .filter(post => !post.data.hidden);
+  const publishedPosts = await getCollection('posts');
 
   publishedPosts.sort((a, b) =>
     Date.parse(b.data.datePublished) - Date.parse(a.data.datePublished)

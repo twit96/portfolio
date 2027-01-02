@@ -17,7 +17,6 @@ const { Content } = await render(post);
 ---
 
 <PostLayout
-  noIndex={post.data.hidden}
   ogImage={post.data.heroImage}
   categoryId={getPostCategoryId(post.id)}
   {...post.data}

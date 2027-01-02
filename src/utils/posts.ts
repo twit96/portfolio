@@ -8,7 +8,6 @@ export async function getPublishedPosts() {
   validatePostCategories(allPosts, categories);
 
   return allPosts
-    .filter(post => !post.data.hidden)
     .sort((a, b) =>
       Date.parse(b.data.dateUpdated || b.data.datePublished) -
       Date.parse(a.data.dateUpdated || a.data.datePublished)

@@ -1,9 +1,16 @@
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-YL5N9XCZVH"></script>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+  const analyticsWindow = window as Window & {
+    dataLayer?: unknown[];
+  };
 
+  const dataLayer = analyticsWindow.dataLayer ??= [];
+
+  function gtag(..._args: unknown[]) {
+    dataLayer.push(arguments);
+  }
+
+  gtag('js', new Date());
   gtag('config', 'G-YL5N9XCZVH');
 </script>
