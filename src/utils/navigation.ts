@@ -3,6 +3,11 @@ import { getPostCategoryId } from './categories';
 import { getPostTypeFilters } from './posts';
 import { getPostTags } from './tags';
 
+export interface BreadcrumbLink {
+  text: string;
+  href: string;
+}
+
 interface ScopeHrefOptions {
   categoryId?: string;
   sectionPath: string;
@@ -11,7 +16,7 @@ interface ScopeHrefOptions {
   posts: CollectionEntry<'posts'>[];
 }
 
-export function getScopeHref({
+export function getCategoryHref({
   categoryId,
   sectionPath,
   tag,

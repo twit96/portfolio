@@ -1,26 +1,34 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import { getPostCategoryId } from '@utils/categories';
 import CategoryPreviewCard from '@components/CategoryPreviewCard.astro';
 
 interface Props {
   categories: CollectionEntry<'categories'>[];
+  posts: CollectionEntry<'posts'>[];
 }
 
-const { categories } = Astro.props;
+const { categories, posts } = Astro.props;
 ---
-<ul
-  class="btns layout layout--flex-fill"
-  style="--_layout--gap: 0.25rem;"
->
-  {
-    categories.map(category => (
-      <li>
-        <CategoryPreviewCard category={category} />
-      </li>
-    ))
-  }
-</ul>
 
-<style>
-  ul { text-align: initial; }
-</style>
+<section class="content-section">
+  <h2 class="heading--centered">Browse by Category</h2>
+
+  <ul
+    class="btns layout layout--flex-fill"
+    style="--_layout--gap: 0.25rem;"
+  >
+    {
+      categories.map(category => (
+        <li>
+          <CategoryPreviewCard
+            category={category}
+            postCount={posts.filter(post =>
+              getPostCategoryId(post.id) === category.id
+            ).length}
+          />
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -1,8 +1,6 @@
 ---
 import { getEntry, type CollectionEntry } from 'astro:content';
 import { getPostCategoryId } from '@utils/categories';
-import { getActiveSectionPath, getScopeHref } from '@utils/navigation';
-import { getPublishedPosts } from '@utils/posts';
 
 interface Props {
   post: CollectionEntry<'posts'>;
@@ -25,39 +23,13 @@ if (showCategory && !category) {
 const typeLabel = post.data.type === 'project'
   ? 'Project'
   : 'Article';
-
-const sectionPath = getActiveSectionPath(
-  Astro.url.pathname,
-  categoryId,
-  Boolean(Astro.params.slug),
-) ?? '';
-
-const tag = sectionPath === 'tags/'
-  ? Astro.params.tag
-  : undefined;
-
-const postTypeSlug = sectionPath === 'posts/'
-  ? Astro.params.type
-  : undefined;
-
-const posts = showCategory && postTypeSlug
-  ? await getPublishedPosts()
-  : [post];
-
-const categoryHref = getScopeHref({
-  categoryId: postCategoryId,
-  sectionPath,
-  tag,
-  postTypeSlug,
-  posts,
-});
 ---
 
 <p>
   {
     category &&
     <>
-      <a href={categoryHref}>{category.data.name}</a>
+      <a href={`/${category.id}/`}>{category.data.name}</a>
       {' · '}
     </>
   }

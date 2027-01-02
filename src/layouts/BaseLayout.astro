@@ -31,10 +31,7 @@ const category = categories.find(entry => entry.id === firstSegment);
       category={category}
     />
     <main>
-      {
-        Astro.props.hasBreadcrumbs===true &&
-        <Breadcrumbs />
-      }
+      <Breadcrumbs category={category} />
       <slot />
     </main>
     <Footer />

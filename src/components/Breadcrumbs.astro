@@ -1,68 +1,105 @@
 ---
-const url = Astro.url.pathname.split('/');
-const links = [{ text: 'home', href: '/' }];  // init with home link
+import type { CollectionEntry } from 'astro:content';
+import { SITE_AUTHOR } from '@consts';
+import {
+  getActiveSectionPath,
+  type BreadcrumbLink,
+} from '@utils/navigation';
 
-// add page links
-url.forEach((link) => {
-  if (
-    link !== '' &&         // string is not empty
-    !(/^\d+$/.test(link))  // string is not only digits (yyyy/mm/dd)
-  ) {
+interface Props {
+  category?: CollectionEntry<'categories'>;
+}
 
-    // Build Link href
-    let href = '/';  // init
-    // add url pieces
-    let i = 0;
-    let l = url[i];
-    while (l!==link) {
-      i++;
-      l = url[i];
-      href += l + '/';
-    }
-    
-    // Build link object
-    links.push({ text: link, href: href, });
+const { category } = Astro.props;
+const pathname = Astro.url.pathname;
+const basePath = category ? `/${category.id}` : '';
+const isPost = Boolean(Astro.params.slug);
 
+const links: BreadcrumbLink[] = [];
+
+if (pathname !== '/') {
+  links.push({ text: SITE_AUTHOR, href: '/' });
+
+  if (category && pathname !== `${basePath}/`) {
+    links.push({
+      text: category.data.name,
+      href: `${basePath}/`,
+    });
   }
-});
 
-links.pop();  // remove current page from array
+  const sectionPath = getActiveSectionPath(
+    pathname,
+    category?.id,
+    isPost,
+  );
+
+  if (sectionPath === 'posts/' && isPost) {
+    links.push({
+      text: 'Posts',
+      href: `${basePath}/posts/`,
+    });
+  } else if (
+    sectionPath === 'tags/' &&
+    Astro.params.tag
+  ) {
+    links.push({
+      text: 'Tags',
+      href: `${basePath}/tags/`,
+    });
+  } else if (
+    pathname.startsWith('/backrooms/') &&
+    pathname !== '/backrooms/'
+  ) {
+    links.push({
+      text: 'Backrooms',
+      href: '/backrooms/',
+    });
+  }
+}
 ---
 
 {
-  links &&
   links.length > 1 &&
-  <div class="wrapper" >
-    <nav 
-      aria-label="Breadcrumb Links" 
-      class="card surface2"
-      id="breadcrumbs"
-    >
-      <ul>
-        {links.map(({text, ...attrs}) =>
-        <li>
-          <a {...attrs}>
-            {text}
-          </a>
-        </li>
-      )}
-      </ul>
-    </nav>
-  </div>
+  <nav
+    aria-label="Breadcrumbs"
+    class="wrapper"
+    id="breadcrumbs"
+  >
+    <ol>
+      {
+        links.map(({ text, href }) => (
+          <li>
+            <a href={href}>{text}</a>
+            <span aria-hidden="true">/</span>
+          </li>
+        ))
+      }
+    </ol>
+  </nav>
 }
 
-
 <style>
-  .wrapper { padding-bottom: 0; }
-  ul {
+  nav { padding-block: 2rem 0; }
+
+  ol {
+    display: flex;
     flex-wrap: wrap;
+    font-size: 0.875rem;
+    gap: 0.25rem 0.5rem;
     list-style: none;
   }
-  ul,
+
   li {
+    align-items: center;
     display: flex;
-    gap: 1ch;
+    gap: 0.5rem;
+    min-width: 0;
   }
-  li::after { content: '/'; }
-  a { text-transform: capitalize; }
+
+  li > span {
+    color: var(--text2);
+    flex-shrink: 0;
+  }
+
+  a { overflow-wrap: anywhere; }
 </style>

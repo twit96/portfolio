@@ -1,7 +1,6 @@
 ---
 import {
   getCollection,
-  render,
   type CollectionEntry,
 } from 'astro:content';
 import BaseLayout from '@layouts/BaseLayout.astro';
@@ -34,7 +33,6 @@ interface Props {
 }
 
 const { category, categorizedPosts } = Astro.props;
-const { Content } = await render(category);
 const tagCounts = getTagCounts(categorizedPosts);
 ---
 
@@ -48,7 +46,7 @@ const tagCounts = getTagCounts(categorizedPosts);
     <section>
       <div class="wrapper">
         <Hero title={category.data.name}>
-          <Content />
+          <p>{category.data.description}</p>
         </Hero>
       </div>
     </section>

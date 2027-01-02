@@ -1,71 +1,21 @@
 ---
 import { SITE_AUTHOR } from '@consts';
 
-interface Props {
-  scopeName: string;
-}
-
-const { scopeName } = Astro.props;
-
 // Note: id="site-logo" is used by ScrollTopButton to move focus.
 ---
 
-<div class="site-brand">
-
-  <a
-    aria-label={`${SITE_AUTHOR}, Global Homepage`}
-    class="logo btn cursive surface2 underline-on-hover"
-    href="/"
-    id="site-logo"
-    title="Navigate to the Global Homepage"
-  >
-    TW
-  </a>
-
-  <div class="brand-text">
-    <span class="name">{SITE_AUTHOR}</span>
-    <span class="scope-label">{scopeName}</span>
-  </div>
-
-</div>
+<a
+  aria-label={`${SITE_AUTHOR}, Global Homepage`}
+  class="logo btn cursive surface2 underline-on-hover"
+  href="/"
+  id="site-logo"
+  title="Navigate to the Global Homepage"
+>
+  TW
+</a>
 
 <style>
-  .site-brand {
-    align-items: center;
-    display: flex;
-    gap: 0.5rem;
-    min-width: 0;
-  }
-
   .logo {
-    --_size: 2.5rem;
-    border-radius: 50%;
-    color: var(--text1);
-    display: grid;
     flex-shrink: 0;
-    font-size: calc(var(--_size) / 3);
-    height: var(--_size);
-    padding: 0;
-    place-content: center;
-    width: var(--_size);
-  }
-
-  .brand-text {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.3;
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .name { font-weight: 600; }
-
-  .scope-label {
-    color: var(--text2);
-    font-size: 0.8rem;
-  }
-
-  @media (min-width: 95ch) {
-    .scope-label { display: none; }
   }
 </style>

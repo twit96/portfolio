@@ -36,6 +36,7 @@ const { category, tagCounts } = Astro.props;
 
 <CollectionLayout
   title={`${category.data.name} Tags`}
+  heading="Tags"
   description={`${SITE_AUTHOR}'s ${category.data.name} post tags`}
   collection={{ total: tagCounts.size }}
 >

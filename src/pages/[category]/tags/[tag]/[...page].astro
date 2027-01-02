@@ -55,8 +55,8 @@ const Content = tagInfo
 ---
 
 <CollectionLayout
-  hasBreadcrumbs={true}
-  title={`#${tag}`}
+  title={`${category.data.name}: #${tag}`}
+  heading={`#${tag}`}
   description={`${SITE_AUTHOR}'s ${category.data.name} posts tagged with #${tag}`}
   collection={page}
 >

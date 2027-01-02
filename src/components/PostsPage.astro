@@ -17,7 +17,6 @@ interface Props {
 const { page, category, filter, filters } = Astro.props;
 
 const title = `${category ? `${category.data.name} ` : ''}${filter?.label ?? 'Posts'}`;
-const heading = category ? `${category.data.name} Posts` : 'Posts';
 
 const baseUrl = category ? `${category.id}/posts` : 'posts';
 const listingUrl = filter ? `${baseUrl}/${filter.slug}` : baseUrl;
@@ -25,7 +24,7 @@ const listingUrl = filter ? `${baseUrl}/${filter.slug}` : baseUrl;
 
 <CollectionLayout
   title={title}
-  heading={heading}
+  heading="Posts"
   description={`${SITE_AUTHOR}'s ${title.toLowerCase()}`}
   collection={page}
 >
