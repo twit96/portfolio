@@ -1,0 +1,48 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import CollectionLayout from '@layouts/CollectionLayout.astro';
+import TagListing from '@components/TagListing.astro';
+import { SITE_AUTHOR } from '@consts';
+import { getPublishedPosts } from '@utils/posts';
+import { getPostCategoryId } from '@utils/categories';
+import { getTagCounts } from '@utils/tags';
+
+export async function getStaticPaths() {
+  const categories = await getCollection('categories');
+  const publishedPosts = await getPublishedPosts();
+
+  return categories.map(category => {
+    const categorizedPosts = publishedPosts.filter(post =>
+      getPostCategoryId(post.id) === category.id
+    );
+
+    return {
+      params: { category: category.id },
+      props: {
+        category,
+        tagCounts: getTagCounts(categorizedPosts),
+      },
+    };
+  });
+}
+
+interface Props {
+  category: CollectionEntry<'categories'>;
+  tagCounts: Map<string, number>;
+}
+
+const { category, tagCounts } = Astro.props;
+---
+
+<CollectionLayout
+  title={`${category.data.name} Tags`}
+  heading="Tags"
+  description={`${SITE_AUTHOR}'s ${category.data.name} post tags`}
+  collection={{ total: tagCounts.size }}
+>
+  <TagListing
+    slot="content"
+    tagCounts={tagCounts}
+    baseUrl={`${category.id}/tags`}
+  />
+</CollectionLayout>

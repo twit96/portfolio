@@ -3,6 +3,18 @@ import { defineCollection, reference } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const categories = defineCollection({
+  loader: glob({
+    base: './src/content/categories',
+    pattern: '*.{md,mdx}',
+  }),
+  schema: z.object({
+    name: z.string(),
+    description: z.string(),
+    iconName: z.string().optional(),
+  }),
+});
+
 const posts = defineCollection({
   loader: glob({
     base: './src/content/posts',
@@ -39,4 +51,4 @@ const tagInfo = defineCollection({
   }),
 });
 
-export const collections = { posts, tagInfo };
+export const collections = { categories, posts, tagInfo };

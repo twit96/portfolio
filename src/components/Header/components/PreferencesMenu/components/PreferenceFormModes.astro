@@ -60,6 +60,12 @@ import PreferencesFieldset from "./PreferencesFieldset.astro";
     position: absolute;
   }
   .dark-toggle input:checked ~ .slider { filter: none; }
+  
+  .dark-toggle input:focus-visible ~ .slider {
+    --_outline-thickness: 0.125rem;
+    outline: var(--_outline-thickness) solid currentColor;
+    outline-offset: var(--_outline-thickness);
+  }
 
   /* slider dot */
   .dark-toggle .slider::after {

@@ -1,0 +1,37 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import CardWrap from '@components/Card/CardWrap.astro';
+import TitleLink from '@components/Card/TitleLink.astro';
+
+interface Props {
+  category: CollectionEntry<'categories'>;
+  postCount: number;
+}
+
+const { category, postCount } = Astro.props;
+---
+
+<CardWrap
+  classes="surface1"
+  styles="border-radius:var(--radius-sm);"
+>
+  <TitleLink
+    href={`/${category.id}/`}
+    headingLevel="h3"
+  >
+    {category.data.name}
+  </TitleLink>
+
+  <p>{category.data.description}</p>
+
+  <p class="post-count">
+    {postCount} {postCount === 1 ? 'Post' : 'Posts'}
+  </p>
+</CardWrap>
+
+<style>
+  .post-count {
+    color: var(--text2);
+    font-size: 0.875rem;
+  }
+</style>

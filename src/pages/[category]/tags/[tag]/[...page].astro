@@ -1,0 +1,80 @@
+---
+import type { GetStaticPathsOptions, Page } from 'astro';
+import {
+  getCollection,
+  render,
+  type CollectionEntry,
+} from 'astro:content';
+import CollectionLayout from '@layouts/CollectionLayout.astro';
+import PostListing from '@components/PostListing.astro';
+import { SITE_AUTHOR, POSTS_PER_PAGE } from '@consts';
+import { getPublishedPosts } from '@utils/posts';
+import { getPostCategoryId } from '@utils/categories';
+import { getPostTags, getTagCounts } from '@utils/tags';
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const categories = await getCollection('categories');
+  const publishedPosts = await getPublishedPosts();
+  const allTagInfo = await getCollection('tagInfo');
+
+  return categories.flatMap(category => {
+    const categorizedPosts = publishedPosts.filter(post =>
+      getPostCategoryId(post.id) === category.id
+    );
+
+    const uniqueTags = [...getTagCounts(categorizedPosts).keys()];
+
+    return uniqueTags.flatMap(tag => {
+      const tagInfo = allTagInfo.find(entry => entry.id === tag);
+
+      const taggedPosts = categorizedPosts.filter(post =>
+        getPostTags(post).includes(tag)
+      );
+
+      return paginate(taggedPosts, {
+        params: { category: category.id, tag },
+        props: { category, tagInfo },
+        pageSize: POSTS_PER_PAGE,
+      });
+    });
+  });
+}
+
+interface Props {
+  category: CollectionEntry<'categories'>;
+  tagInfo?: CollectionEntry<'tagInfo'>;
+  page: Page<CollectionEntry<'posts'>>;
+}
+
+const { tag } = Astro.params;
+const { category, tagInfo, page } = Astro.props;
+
+const Content = tagInfo
+  ? (await render(tagInfo)).Content
+  : undefined;
+---
+
+<CollectionLayout
+  title={`${category.data.name}: #${tag}`}
+  heading={`#${tag}`}
+  description={`${SITE_AUTHOR}'s ${category.data.name} posts tagged with #${tag}`}
+  collection={page}
+>
+  {
+    Content &&
+    <div
+      slot="info"
+      class="collection-info content-section"
+    >
+      <Content />
+    </div>
+  }
+
+  <PostListing
+    slot="content"
+    page={page}
+    baseUrl={`${category.id}/tags/${tag}`}
+    expandFirstPost={false}
+    categoryId={category.id}
+  />
+</CollectionLayout>

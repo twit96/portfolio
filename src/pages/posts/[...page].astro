@@ -1,0 +1,34 @@
+---
+import type { GetStaticPathsOptions, Page } from 'astro';
+import type { CollectionEntry } from 'astro:content';
+import {
+  getPublishedPosts,
+  getPostTypeFilters,
+  type PostTypeFilter,
+} from '@utils/posts';
+import { POSTS_PER_PAGE } from '@consts';
+import PostsPage from '@components/PostsPage.astro';
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const publishedPosts = await getPublishedPosts();
+
+  return paginate(publishedPosts, {
+    props: {
+      filters: getPostTypeFilters(publishedPosts),
+    },
+    pageSize: POSTS_PER_PAGE,
+  });
+}
+
+interface Props {
+  page: Page<CollectionEntry<'posts'>>;
+  filters: PostTypeFilter[];
+}
+
+const { page, filters } = Astro.props;
+---
+
+<PostsPage
+  page={page}
+  filters={filters}
+/>

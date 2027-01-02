@@ -1,0 +1,144 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getPublishedPosts } from '@utils/posts';
+import { getActiveSectionPath, getCategoryHref } from '@utils/navigation';
+
+interface Props {
+  categories: CollectionEntry<'categories'>[];
+  category?: CollectionEntry<'categories'>;
+}
+
+const { categories, category } = Astro.props;
+
+const sectionPath = getActiveSectionPath(
+  Astro.url.pathname,
+  category?.id,
+  Boolean(Astro.params.slug),
+) ?? '';
+
+const tag = sectionPath === 'tags/'
+  ? Astro.params.tag
+  : undefined;
+
+const postTypeSlug = sectionPath === 'posts/'
+  ? Astro.params.type
+  : undefined;
+
+const posts = tag || postTypeSlug
+  ? await getPublishedPosts()
+  : [];
+
+const navigation = {
+  sectionPath,
+  tag,
+  postTypeSlug,
+  posts,
+};
+
+const options = [
+  {
+    name: 'All Categories',
+    href: getCategoryHref(navigation),
+    isCurrent: !category,
+  },
+  ...categories.map(entry => ({
+    name: entry.data.name,
+    href: getCategoryHref({
+      ...navigation,
+      categoryId: entry.id,
+    }),
+    isCurrent: entry.id === category?.id,
+  })),
+];
+
+const currentCategoryLabel = category?.data.name ?? 'All Categories';
+---
+
+<details class="category-selector">
+
+  <summary
+    class="btn surface2"
+    aria-label={`${currentCategoryLabel}. Browse website by category`}
+    title="Browse website by category"
+  >
+    <span class="category-label">{currentCategoryLabel}</span>
+    <span class="chevron" aria-hidden="true"></span>
+  </summary>
+
+  <ul class="category-options btns card surface1 shadow-sm">
+    {
+      options.map(({ name, href, isCurrent }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={isCurrent ? "true" : undefined}
+            class={`btn underline-on-hover ${isCurrent ? 'surface2' : 'surface1'}`}
+          >
+            {name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+</details>
+
+<style>
+  .category-selector {
+    flex: auto;
+    min-width: 0;
+  }
+
+  summary {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+    list-style: none;
+    user-select: none;
+  }
+  summary::-webkit-details-marker { display: none; }
+
+  .category-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .chevron {
+    --_size: 0.5rem;
+    --_rotation: 45deg;
+    --_translation_correction: calc( var(--_size) / -4 );  /* visually center the chevron within its bounding box */
+    border-bottom: calc( var(--_size) / 4 ) solid currentColor;
+    border-right:  calc( var(--_size) / 4 ) solid currentColor;
+    height: var(--_size);
+    flex-shrink: 0;
+    transform:
+      rotate(var(--_rotation))
+      /* re-center vertically after rotation */
+      translate(
+        var(--_translation_correction),
+        var(--_translation_correction)
+      )
+    ;
+    width: var(--_size);
+  }
+
+  details[open] .chevron { --_rotation: 225deg; }
+
+  .category-options {
+    flex-direction: column;
+    inset-block-start: calc(100% + 0.25rem);
+    inset-inline-start: 0;
+    min-width: 100%;
+    padding: 0.5rem;
+    position: absolute;
+    width: max-content;
+    z-index: 1;
+  }
+
+  .category-options a {
+    display: block;
+    border-radius: var(--radius-lg);
+  }
+</style>

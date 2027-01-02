@@ -1,85 +1,31 @@
 ---
-import { getCollection } from 'astro:content';
-
-
-// Get All Published Post Tags
-const publishedPosts = (await getCollection('posts')).filter(post => !post.data.hidden);
-const allTags = publishedPosts.map((post) => post.data.tags).flat().sort();
-
-
-/*
-
-Get Counts for Each Tag:
-
-tagCounts = {
-  tag1: count1,
-  tag2: count2,
-  ...
-  tagN: countN
+interface Props {
+  tagCounts: Map<string, number>;
+  baseUrl: string;
 }
 
-*/
-const tagCounts = {};
-allTags.forEach((tag) => {
-  if (tag) {
-    tag in tagCounts ? tagCounts[tag]++ : tagCounts[tag] = 1;
-  }
-});
+const { tagCounts, baseUrl } = Astro.props;
 
+const tagsByCount = new Map<number, string[]>();
 
-/*
-
-Group Tags by Count:
-
-tagsByCount = {
-  count1: [tag11, tag12, tag13],
-  count2: [tag21, tag22, tag23],
-  ...
-  countN: [tagN1, tagN2, tagN3]
+for (const [tag, count] of tagCounts) {
+  const tags = tagsByCount.get(count) ?? [];
+  tags.push(tag);
+  tagsByCount.set(count, tags);
 }
 
-*/
-const tagsByCount = {};
-Object.keys(tagCounts).forEach(tag => {
-  if (tag && tagCounts[tag]) {
-    const count = tagCounts[tag];
-    count in tagsByCount ? tagsByCount[count].push(tag) : tagsByCount[count] = [tag];
-  }
-});
+const tagsByCountArray = [...tagsByCount]
+  .sort(([countA], [countB]) => countB - countA)
+  .slice(0, 5);
 
-
-/*
-
-Sort Tag Lists by their corresponding Count:
-
-First we create an array from the tagsByCount object:
-
-tagsByCountArray = [
-  [count1: [tag11, tag12, tag13]],
-  [count2: [tag21, tag22, tag23]],
-  ...
-  [countN: [tagN1, tagN2, tagN3]]
-]
-
-Then we sort the array by its counts.
-
-*/
-let tagsByCountArray = Object.keys(tagsByCount).map(count => {
-  return [count, tagsByCount[count]];
-});
-tagsByCountArray.sort((t1, t2) => {
-  if (t1[1] !== t2[1]) return (parseInt(t1[1]) < parseInt(t2[1])) ? 1 : -1;
-  return 0;
-});
-
-// Truncate Output Length to 5
-if (tagsByCountArray.length > 5) tagsByCountArray.length = 5;
+for (const [, tags] of tagsByCountArray) {
+  tags.sort((a, b) => a.localeCompare(b));
+}
 ---
 
-
 {
-  (tagsByCountArray && tagsByCountArray.length>0) &&
-  <h2>Top Tags</h2>
+  tagsByCountArray.length > 0 &&
+  <h2 class="heading--centered">Top Tags</h2>
   <ul
     class="btns layout layout--list"
     style="--_layout--gap:0.125rem;"
@@ -96,7 +42,7 @@ if (tagsByCountArray.length > 5) tagsByCountArray.length = 5;
                 <li>
                   <a
                     class="btn surface4 underline-on-hover"
-                    href={`/tags/${tag}/`}
+                    href={`/${baseUrl}/${tag}/`}
                   >
                     #{tag} ({count})
                   </a>
@@ -109,14 +55,15 @@ if (tagsByCountArray.length > 5) tagsByCountArray.length = 5;
     }
   </ul>
   <p>
-    <a href="/tags/">View all tags</a>
+    <a href={`/${baseUrl}/`}>View all tags</a>
   </p>
 }
 
 
 <style>
-  h2,
-  p { text-align: center; }
-  p { margin: auto; }
+  p {
+    margin: auto;
+    text-align: center;
+  }
   .btn { display: block; }
 </style>

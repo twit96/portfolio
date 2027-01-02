@@ -1,22 +1,70 @@
-<button 
+<button
+  type="button"
   aria-label="Close Preferences Menu"
   class="modal-bg"
   id="preferences-bg"
   title="Close Preferences Menu"
+  tabindex="-1"
 ></button>
-
 
 <style>
   #preferences-bg { z-index: 999; }
 </style>
 
+<script>
+  function configPreferencesBackground() {
+    const menu = document.getElementById('preferences-menu');
+    const backdrop = document.getElementById('preferences-bg');
 
-<script defer>
-  // Background Element can close menu
-  const preferencesMenu = document.getElementById("preferences-menu");
-  const preferencesBg = document.getElementById("preferences-bg");
-  preferencesMenu.addEventListener("toggle", function() {
-    preferencesBg.classList.toggle("active");
-  });
-  preferencesBg.onclick = () => { preferencesMenu.removeAttribute("open"); } 
+    if (
+      !(menu instanceof HTMLDetailsElement) ||
+      !(backdrop instanceof HTMLButtonElement)
+    ) return;
+
+    const summary = menu.querySelector('summary');
+    if (!summary) return;
+
+    const close = (restoreFocus = false) => {
+      menu.open = false;
+
+      if (restoreFocus) summary.focus();
+    };
+
+    const syncBackdrop = () => {
+      backdrop.classList.toggle('active', menu.open);
+    };
+
+    menu.addEventListener('toggle', syncBackdrop);
+
+    // Backdrop dismissal
+    backdrop.addEventListener('click', () => {
+      close(true);
+    });
+
+    // Close when keyboard focus leaves the preferences menu
+    document.addEventListener('focusin', event => {
+      const target = event.target;
+
+      if (
+        menu.open &&
+        target instanceof Node &&
+        !menu.contains(target) &&
+        !backdrop.contains(target)
+      ) {
+        close();
+      }
+    });
+
+    // Close with Escape
+    menu.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        event.preventDefault();
+        close(true);
+      }
+    });
+
+    syncBackdrop();
+  }
+
+  configPreferencesBackground();
 </script>

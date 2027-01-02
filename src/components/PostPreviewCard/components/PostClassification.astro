@@ -1,0 +1,44 @@
+---
+import { getEntry, type CollectionEntry } from 'astro:content';
+import { getPostCategoryId } from '@utils/categories';
+
+interface Props {
+  post: CollectionEntry<'posts'>;
+  categoryId?: string;
+}
+
+const { post, categoryId } = Astro.props;
+
+const postCategoryId = getPostCategoryId(post.id);
+const showCategory = postCategoryId !== categoryId;
+
+const category = showCategory
+  ? await getEntry('categories', postCategoryId)
+  : undefined;
+
+if (showCategory && !category) {
+  throw new Error(`Unknown category "${postCategoryId}".`);
+}
+
+const typeLabel = post.data.type === 'project'
+  ? 'Project'
+  : 'Article';
+---
+
+<p>
+  {
+    category &&
+    <>
+      <a href={`/${category.id}/`}>{category.data.name}</a>
+      {' · '}
+    </>
+  }
+  {typeLabel}
+</p>
+
+<style>
+  p {
+    color: var(--text2);
+    font-size: 0.875rem;
+  }
+</style>

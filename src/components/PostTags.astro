@@ -1,5 +1,13 @@
 ---
-const { tags, noWrap=false } = Astro.props;
+interface Props {
+  tags?: string[];
+  noWrap?: boolean;
+  categoryId?: string;
+}
+
+const { tags, noWrap = false, categoryId } = Astro.props;
+
+const basePath = categoryId ? `/${categoryId}` : '';
 ---
 {
   tags &&
@@ -9,7 +17,7 @@ const { tags, noWrap=false } = Astro.props;
       <li>
         <a 
           class="btn surface4 underline-on-hover"
-          href={`/tags/${tag}/`}
+          href={`${basePath}/tags/${tag}/`}
           title={`View all posts tagged with #${tag}`}
         >#{tag}</a>
       </li>

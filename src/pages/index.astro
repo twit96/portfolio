@@ -1,10 +1,21 @@
 ---
+import { getCollection } from 'astro:content';
+import { getPublishedPosts } from '@utils/posts';
+import { getTagCounts } from '@utils/tags';
 import BaseLayout from '@layouts/BaseLayout.astro';
-import GraphicHero from '@components/Homepage/GraphicHero.astro';
+import Hero from '@components/Homepage/Hero.astro';
+import GlobalIllustration from '@components/Homepage/GlobalIllustration.svg';
+import ContactLinks from '@components/ContactLinks.astro';
+import CategoryDiscovery from '@components/Homepage/CategoryDiscovery.astro';
 import DecorativeLine from '@components/DecorativeLine/index.astro';
 // import FeaturedPosts from '@components/Homepage/FeaturedPosts.astro';
 import RecentPosts from '@components/RecentPosts.astro';
 import TopTags from '@components/Homepage/TopTags.astro';
+
+const categories = (await getCollection('categories'))
+  .sort((a, b) => a.data.name.localeCompare(b.data.name));
+
+const publishedPosts = await getPublishedPosts();
 ---
 
 
@@ -12,26 +23,40 @@ import TopTags from '@components/Homepage/TopTags.astro';
   <div class="content-section">
 
 
-    {/* Hero Section */}
+    {/* Hero */}
     <section>
       <div class="wrapper">
 
-        <GraphicHero />
+        <Hero
+          title="Tyler Wittig"
+          illustration={GlobalIllustration}
+        >
+          <p>I build efficient, clean, and maintainable solutions for the web and for higher education systems.</p>
+
+          <ContactLinks
+            slot="links"
+            links={["Codepen", "GitHub", "LinkedIn", "RSS"]}
+          />
+        </Hero>
 
       </div>
     </section>
 
 
-    {/* Posts and Tags */}
-    <section id="content">
+    {/* Content Discovery */}
+    <section>
       <div class="card content-section shadow-sm surface0 wrapper">
-
-        {/* <FeaturedPosts /> */}
-        {/* <DecorativeLine /> */}
-        <RecentPosts />
+        <RecentPosts posts={publishedPosts} baseUrl="posts" />
         <DecorativeLine />
-        <TopTags />
-
+        <TopTags
+          tagCounts={getTagCounts(publishedPosts)}
+          baseUrl="tags"
+        />
+        <DecorativeLine />
+        <CategoryDiscovery
+          categories={categories}
+          posts={publishedPosts}
+        />
       </div>
     </section>
 

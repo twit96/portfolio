@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '@layouts/BaseLayout.astro';
-import PostCategories from '@components/PostCategories.astro';
 
 interface CollectionInfo {
   total: number;
@@ -8,7 +7,8 @@ interface CollectionInfo {
   end?: number;
 }
 
-const { title, collection } = Astro.props;
+const { title, heading = title, collection } = Astro.props;
+
 const { total, start=0, end=total-1 } = collection;
 const isPartial = start>0 || end<total-1;
 ---
@@ -16,11 +16,10 @@ const isPartial = start>0 || end<total-1;
   <section>
 
     <div
-      class={`content-section wrapper${Astro.props.hasCategoriesNav ? " center-info-area" : ""}`}
+      class="content-section wrapper"
       style="--_content--gap:0.5rem;"
     >
-      <h1>{title}</h1>
-      { Astro.props.hasCategoriesNav && <PostCategories /> }
+      <h1>{heading}</h1>
       <div class="info"><slot name="info" /></div>  {/* Collection Info */}
       {
         total>0 &&
@@ -42,19 +41,6 @@ const isPartial = start>0 || end<total-1;
 
 
 <style>
-  .center-info-area h1 {
-    font-size: clamp(
-      var(--_font-size),
-      8vw,
-      calc(var(--_font-size) * 1.5)
-    );
-  }
-  .center-info-area h1,
-  .center-info-area p {
-    margin-inline: auto;
-    text-align: center;
-  }
-
   .info { margin-bottom: 1rem; }
   .info:empty { display: none; }
 </style>

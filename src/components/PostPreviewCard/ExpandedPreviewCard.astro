@@ -1,8 +1,9 @@
 ---
-import CardWrap from './components/CardWrap.astro';
+import CardWrap from '@components/Card/CardWrap.astro';
 import ImageLink from './components/ImageLink.astro';
+import PostClassification from './components/PostClassification.astro';
 import PostTags from '@components/PostTags.astro';
-import TitleLink from './components/TitleLink.astro';
+import TitleLink from '@components/Card/TitleLink.astro';
 import PostDescription from './components/PostDescription.astro';
 import CardFooter from './components/CardFooter.astro';
 import PostBlurb from './components/PostBlurb.astro';
@@ -16,7 +17,7 @@ import PostDate from './components/PostDate.astro';
  * whereas CompactPreviewCard continues to stretch horizontally.
 */
 
-const { post, headingLevel='h3', reverse=false } = Astro.props;
+const { categoryId, post, headingLevel='h3', reverse=false } = Astro.props;
 ---
 
 <CardWrap classes="surface1">
@@ -35,19 +36,31 @@ const { post, headingLevel='h3', reverse=false } = Astro.props;
     </div>
 
     <div class="content-section right">
-      <div class="tag-wrap">
-        <PostTags
-          tags={post.data.tags}
-          noWrap={true}
-        />
-      </div>
-      <TitleLink
-        href={`/${post.id}/`}
-        headingLevel={headingLevel}
+
+      <div
+        class="content-section"
+        style="--_content--gap:0.25rem;"
       >
-        {post.data.title}
-      </TitleLink>
-      <PostDescription description={post.data.description} />
+        <PostClassification
+          post={post}
+          categoryId={categoryId}
+        />
+
+        <TitleLink
+          href={`/${post.id}/`}
+          headingLevel={headingLevel}
+        >
+          {post.data.title}
+        </TitleLink>
+
+        <PostDescription description={post.data.description} />
+      </div>
+
+      <PostTags
+        tags={post.data.tags}
+        categoryId={categoryId}
+      />
+
       <CardFooter classes="card surface3">
         <PostBlurb blurb={post.data.blurb} />
         <PostDate
@@ -55,6 +68,7 @@ const { post, headingLevel='h3', reverse=false } = Astro.props;
           dateUpdated={post.data.dateUpdated}
         />
       </CardFooter>
+
     </div>
 
   </div>

@@ -1,29 +1,21 @@
 ---
-// Note: id="site-logo" is used as an anchor for the ScrollTopButton Component to move focus
+import { SITE_AUTHOR } from '@consts';
+
+// Note: id="site-logo" is used by ScrollTopButton to move focus.
 ---
+
 <a
-  aria-label="Navigate to the Homepage"
-  class="btn cursive surface2"
+  aria-label={`${SITE_AUTHOR}, Global Homepage`}
+  class="logo btn cursive surface2 underline-on-hover"
   href="/"
   id="site-logo"
-  title="Navigate to the Homepage"
+  title="Navigate to the Global Homepage"
 >
-  <span>TW</span>
+  TW
 </a>
 
 <style>
-  a {
-    --size: 2.5rem;
-    border-radius: 50%;
-    color: var(--text1);
-    display: grid;
-    height: var(--size);
-    place-content: center;
-    text-decoration: none;
-    width: var(--size);
+  .logo {
+    flex-shrink: 0;
   }
-  @media (hover: hover) {
-    a:hover { text-decoration: underline; }
-  }
-  span { font-size: calc(var(--size) / 3); }
 </style>

@@ -14,5 +14,6 @@ export default defineConfig({
     */
     syntaxHighlight: false
   },
-  integrations: [mdx(), sitemap(), react()]
+  integrations: [mdx(), sitemap(), react()],
+  trailingSlash: 'always',
 });

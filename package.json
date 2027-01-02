@@ -10,7 +10,7 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.0.3",
+    "@astrojs/mdx": "^8.2.1",
     "@astrojs/react": "^7.0.1",
     "@astrojs/rss": "^4.0.1",
     "@astrojs/sitemap": "^3.0.3",
@@ -18,7 +18,7 @@
     "@fontsource/pacifico": "^5.0.8",
     "@types/react": "^18.2.25",
     "@types/react-dom": "^18.2.10",
-    "astro": "^7.3.8",
+    "astro": "^7.5.7",
     "fuse.js": "^6.6.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0"

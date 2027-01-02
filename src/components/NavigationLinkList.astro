@@ -1,0 +1,32 @@
+---
+interface Props {
+  links: {
+    text: string;
+    href: string;
+    isActive: boolean;
+  }[];
+}
+
+const { links } = Astro.props;
+const pathname = Astro.url.pathname;
+---
+
+<ul class="nav-links">
+  {
+    links.map(({ text, href, isActive }) => (
+      <li>
+        <a
+          href={href}
+          aria-current={
+            isActive
+              ? (href === pathname ? "page" : "true")
+              : undefined
+          }
+          class={`btn underline-on-hover ${isActive ? 'surface2' : 'surface1'}`}
+        >
+          {text}
+        </a>
+      </li>
+    ))
+  }
+</ul>

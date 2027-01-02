@@ -1,6 +1,6 @@
 // Place any global data in this file.
-export const SITE_TITLE = 'Tyler Wittig | Full-Stack Web Developer';
-export const SITE_DESCRIPTION = 'Full-Stack Web Developer in South Texas, specializing in custom websites and website redesigns for small businesses.';
+export const SITE_TITLE = 'Tyler Wittig | Full-Stack Developer';
+export const SITE_DESCRIPTION = 'Full-Stack Developer in South Texas, specializing in custom websites and website redesigns for small businesses.';
 export const SITE_IMAGE = '/img/og-image.png';
 export const SITE_AUTHOR = 'Tyler Wittig';
 
@@ -16,10 +16,3 @@ export const CONTACT_INFO = {
 };
 
 export const POSTS_PER_PAGE = 9;
-
-// the unfiltered collection of all posts
-export const POSTS_ARCHIVE = {
-  slug: 'archive',
-  title: 'Posts',
-  navLabel: 'All',
-};

@@ -4,6 +4,14 @@ import DecorativeLine from '@components/DecorativeLine/index.astro';
 
 const { page, baseUrl } = Astro.props;
 
+function getPageHref(pageNumber: number): string {
+  if (pageNumber === 1 && page.url?.first) {
+    return page.url.first;
+  }
+
+  return `/${baseUrl}/${pageNumber}/`;
+}
+
 
 // Buttons Array Presets
 /*
@@ -23,7 +31,7 @@ const outerBtnThreshold = Math.ceil( (pageBtnsLength+1)/2 );
 
 
 // Build Pagination Buttons Array
-let pageBtns: Number[] = [];
+let pageBtns: number[] = [];
 
 if (page.lastPage-1 < pageBtnsLength) {
   for (let i=1; i<=page.lastPage; i++) pageBtns.push(i);
@@ -65,7 +73,7 @@ if (page.lastPage-1 < pageBtnsLength) {
         <li>
           <a
             class="btn surface2"
-            href={`/${baseUrl}/1/`}
+            href={getPageHref(1)}
             title="Navigate to first page"
           >1</a>
         </li>
@@ -80,7 +88,7 @@ if (page.lastPage-1 < pageBtnsLength) {
         : <li>
             <a
               class="btn surface2"
-              href={`/${baseUrl}/${p}/`}
+              href={getPageHref(p)}
               title={`Navigate to page ${p}`}
             >{p}</a>
           </li>
@@ -95,7 +103,7 @@ if (page.lastPage-1 < pageBtnsLength) {
         <li>
           <a
             class="btn surface2"
-            href={`/${baseUrl}/${page.lastPage}/`}
+            href={getPageHref(page.lastPage)}
             title="Navigate to last page"
           >{page.lastPage}</a>
         </li>

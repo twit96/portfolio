@@ -8,16 +8,14 @@ import ReplyToPageLink from '@components/ReplyToPageLink.astro';
 import RelatedPosts from '@components/RelatedPosts.astro';
 
 const {
-  hasReplyButton=true,
+  hasReplyButton = true,
+  categoryId,
   ...post
 } = Astro.props;
 
 ---
 
-<BaseLayout
-  hasBreadcrumbs={true}
-  {...Astro.props}
->
+<BaseLayout {...Astro.props}>
 
 
   {/* Post Header Area */}
@@ -135,7 +133,10 @@ const {
         style="--_content--gap:1rem;"
       >
         <h2 class="heading--reduced">Tags</h2>
-        <PostTags tags={post.tags} />
+        <PostTags
+          tags={post.tags}
+          categoryId={categoryId}
+        />
       </div>
     }
 
@@ -158,7 +159,10 @@ const {
       class="wrapper"
       id="related-posts"
     >
-      <RelatedPosts relatedPosts={post.relatedPosts} />
+      <RelatedPosts
+        categoryId={categoryId}
+        relatedPosts={post.relatedPosts}
+      />
     </section>
   }
 

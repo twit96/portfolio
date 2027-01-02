@@ -3,7 +3,7 @@ import { getEntries } from 'astro:content';
 import MinimalPreviewCard from './PostPreviewCard/MinimalPreviewCard.astro';
 import DecorativeLine from '@components/DecorativeLine/index.astro';
 
-const relatedPosts = Astro.props.relatedPosts;
+const { categoryId, relatedPosts } = Astro.props;
 const posts = (await getEntries(relatedPosts)).filter(post => !post.data.hidden);
 ---
 {
@@ -18,7 +18,10 @@ const posts = (await getEntries(relatedPosts)).filter(post => !post.data.hidden)
       {
         posts.map(post =>
           <li>
-            <MinimalPreviewCard post={post} />
+            <MinimalPreviewCard
+              post={post}
+              categoryId={categoryId}
+            />
           </li>
         )
       }
